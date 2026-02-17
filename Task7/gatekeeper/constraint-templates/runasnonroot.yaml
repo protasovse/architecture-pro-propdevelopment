@@ -1,0 +1,64 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8srequiresecurecontext
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sRequireSecureContext
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8srequiresecurecontext
+
+        is_pod { input.review.kind.kind == "Pod" }
+
+        all_containers[c] {
+          c := input.review.object.spec.containers[_]
+        }
+        all_containers[c] {
+          c := input.review.object.spec.initContainers[_]
+        }
+
+        violation[{"msg": msg}] {
+          is_pod
+          c := all_containers[_]
+          not c.securityContext.runAsNonRoot
+          msg := sprintf("runAsNonRoot=true is required (container: %v)", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          is_pod
+          c := all_containers[_]
+          c.securityContext.runAsNonRoot != true
+          msg := sprintf("runAsNonRoot must be true (container: %v)", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          is_pod
+          c := all_containers[_]
+          not c.securityContext.readOnlyRootFilesystem
+          msg := sprintf("readOnlyRootFilesystem=true is required (container: %v)", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          is_pod
+          c := all_containers[_]
+          c.securityContext.readOnlyRootFilesystem != true
+          msg := sprintf("readOnlyRootFilesystem must be true (container: %v)", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          is_pod
+          c := all_containers[_]
+          c.securityContext.runAsUser == 0
+          msg := sprintf("runAsUser=0 (root) is forbidden (container: %v)", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          is_pod
+          c := all_containers[_]
+          c.securityContext.privileged == true
+          msg := sprintf("privileged=true is forbidden (container: %v)", [c.name])
+        }

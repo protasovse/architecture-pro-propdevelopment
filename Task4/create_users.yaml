@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant
+  labels: { owner: tenant }
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sales
+  labels: { owner: sales }
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: finance
+  labels: { owner: finance }
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: data
+  labels: { owner: data }
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+  labels: { owner: platform }
+
+# Пользователи (через ServiceAccount).
+# Минимум 2 — сделаем 4, чтобы покрыть роли.
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tenant-viewer
+  namespace: tenant
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tenant-operator
+  namespace: tenant
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: platform-ops
+  namespace: platform
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: security-auditor
+  namespace: tenant

@@ -1,0 +1,13 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages:
+  - "RequestReceived"
+rules:
+  - level: RequestResponse
+    namespaces: ["audit-zone"]
+    resources:
+      - group: ""
+        resources: ["pods"]
+    verbs: ["create", "update", "patch", "delete", "deletecollection"]
+
+  - level: Metadata
