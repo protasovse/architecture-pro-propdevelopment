@@ -1,0 +1,17 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+  - level: RequestResponse
+    verbs: [ "create","delete","update","patch" ]
+    resources:
+      - group: ""
+        resources: [ "pods","configmaps","serviceaccounts" ]
+      - group: "rbac.authorization.k8s.io"
+        resources: [ "roles","rolebindings" ]
+
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: [ "secrets" ]
+
+  - level: Metadata

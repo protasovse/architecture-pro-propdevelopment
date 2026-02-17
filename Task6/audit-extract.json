@@ -1,0 +1,332 @@
+[
+  {
+    "auditID": "bdab28e1-d02e-4e75-809d-66a37a1350a2",
+    "timestamp": "2026-02-17T19:07:22.989650Z",
+    "stage": "ResponseComplete",
+    "level": "Metadata",
+    "verb": "update",
+    "requestURI": "/apis/apps/v1/namespaces/kube-system/deployments/coredns/scale",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "minikube/v0.0.0 (linux/amd64) kubernetes/$Format",
+    "objectRef": {
+      "resource": "deployments",
+      "subresource": "scale",
+      "namespace": "kube-system",
+      "name": "coredns",
+      "apiGroup": "apps",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "code": 200
+    },
+    "tags": [
+      "system_deployment_scale"
+    ]
+  },
+  {
+    "auditID": "0ebf7584-3f18-4686-9eaa-6157f3d45517",
+    "timestamp": "2026-02-17T19:07:23.558671Z",
+    "stage": "ResponseComplete",
+    "level": "Metadata",
+    "verb": "create",
+    "requestURI": "/api/v1/namespaces?fieldManager=kubectl-create&fieldValidation=Strict",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "namespaces",
+      "subresource": null,
+      "namespace": null,
+      "name": "secure-ops",
+      "apiGroup": null,
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "code": 201
+    },
+    "tags": [
+      "suspicious_namespace"
+    ]
+  },
+  {
+    "auditID": "ce195f12-140f-465e-b51a-6220488dd841",
+    "timestamp": "2026-02-17T19:07:24.915098Z",
+    "stage": "ResponseComplete",
+    "level": "RequestResponse",
+    "verb": "create",
+    "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-run",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "pods",
+      "subresource": null,
+      "namespace": "secure-ops",
+      "name": "attacker-pod",
+      "apiGroup": null,
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "status": "Failure",
+      "message": "pods \"attacker-pod\" is forbidden: error looking up service account secure-ops/default: serviceaccount \"default\" not found",
+      "reason": "Forbidden",
+      "details": {
+        "name": "attacker-pod",
+        "kind": "pods"
+      },
+      "code": 403
+    },
+    "tags": [
+      "suspicious_pod_name"
+    ],
+    "evidence": {
+      "containers": [
+        {
+          "name": "attacker-pod",
+          "image": "alpine",
+          "securityContext": null
+        }
+      ]
+    }
+  },
+  {
+    "auditID": "9aa8c382-0ec8-4593-a112-a5c65bfc28e1",
+    "timestamp": "2026-02-17T19:07:24.983046Z",
+    "stage": "ResponseComplete",
+    "level": "Metadata",
+    "verb": "list",
+    "requestURI": "/api/v1/namespaces/kube-system/secrets?limit=500",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "secrets",
+      "subresource": null,
+      "namespace": "kube-system",
+      "name": null,
+      "apiGroup": null,
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "code": 200
+    },
+    "tags": [
+      "secrets_access_kube-system"
+    ]
+  },
+  {
+    "auditID": "08de3d15-135e-4dce-8579-070cd11104af",
+    "timestamp": "2026-02-17T19:07:25.015815Z",
+    "stage": "ResponseComplete",
+    "level": "Metadata",
+    "verb": "list",
+    "requestURI": "/api/v1/namespaces/kube-system/secrets?limit=500",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "secrets",
+      "subresource": null,
+      "namespace": "kube-system",
+      "name": null,
+      "apiGroup": null,
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "status": "Failure",
+      "message": "secrets is forbidden: User \"system:serviceaccount:secure-ops:monitoring\" cannot list resource \"secrets\" in API group \"\" in the namespace \"kube-system\"",
+      "reason": "Forbidden",
+      "details": {
+        "kind": "secrets"
+      },
+      "code": 403
+    },
+    "tags": [
+      "blocked_by_rbac_or_missing_deps",
+      "secrets_access_kube-system"
+    ]
+  },
+  {
+    "auditID": "a40131c4-8fb5-4cdc-b1cd-03552575947f",
+    "timestamp": "2026-02-17T19:07:26.014114Z",
+    "stage": "ResponseComplete",
+    "level": "RequestResponse",
+    "verb": "create",
+    "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "pods",
+      "subresource": null,
+      "namespace": "secure-ops",
+      "name": "privileged-pod",
+      "apiGroup": null,
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "status": "Failure",
+      "message": "pods \"privileged-pod\" is forbidden: error looking up service account secure-ops/default: serviceaccount \"default\" not found",
+      "reason": "Forbidden",
+      "details": {
+        "name": "privileged-pod",
+        "kind": "pods"
+      },
+      "code": 403
+    },
+    "tags": [
+      "blocked_by_rbac_or_missing_deps",
+      "privileged_pod",
+      "suspicious_pod_name"
+    ],
+    "evidence": {
+      "containers": [
+        {
+          "name": "pwn",
+          "image": "alpine",
+          "securityContext": {
+            "privileged": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "auditID": "a3950f7d-597b-4660-bf9f-945fdc5c8706",
+    "timestamp": "2026-02-17T19:07:26.155726Z",
+    "stage": "ResponseComplete",
+    "level": "RequestResponse",
+    "verb": "create",
+    "requestURI": "/apis/rbac.authorization.k8s.io/v1/namespaces/secure-ops/rolebindings?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "rolebindings",
+      "subresource": null,
+      "namespace": "secure-ops",
+      "name": "escalate-binding",
+      "apiGroup": "rbac.authorization.k8s.io",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "code": 201
+    },
+    "tags": [
+      "binds_clusterrole",
+      "cluster_admin_binding"
+    ],
+    "evidence": {
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "cluster-admin"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "monitoring",
+          "namespace": "secure-ops"
+        }
+      ]
+    }
+  },
+  {
+    "auditID": "e6266270-a244-47bd-8ba4-b9102626ddd2",
+    "timestamp": "2026-02-17T19:07:26.245516Z",
+    "stage": "ResponseStarted",
+    "level": "Metadata",
+    "verb": "get",
+    "requestURI": "/api/v1/namespaces/kube-system/pods/kube-apiserver-audit/log?container=kube-apiserver",
+    "user": {
+      "username": "minikube-user",
+      "groups": [
+        "system:masters",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "192.168.49.1"
+    ],
+    "userAgent": "kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9",
+    "objectRef": {
+      "resource": "pods",
+      "subresource": "log",
+      "namespace": "kube-system",
+      "name": "kube-apiserver-audit",
+      "apiGroup": null,
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "metadata": {},
+      "code": 200
+    },
+    "tags": [
+      "apiserver_logs"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-secure-02
+  namespace: audit-zone
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+    - name: data
+      emptyDir: {}
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "id && echo ok > /data/ok.txt && sleep 3600"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]

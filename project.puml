@@ -1,0 +1,114 @@
+@startuml
+' C4-PlantUML (Container diagram)
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title "PropDevelopment — C4 Container Diagram"
+LAYOUT_LEFT_RIGHT()
+
+Person(client, "Клиент", "Покупатель/потенциальный покупатель")
+Person(owner, "Собственник", "Житель/собственник квартиры")
+Person(manager, "Менеджер", "Работа с клиентами/сделками")
+Person(ba, "Бизнес-аналитик", "Аналитика и требования")
+Person(acc, "Бухгалтер", "Бухгалтерский учет")
+Person(bi, "Аналитик BI", "Отчеты и витрины")
+Person(ds, "Data Scientist", "ML/аналитика")
+
+System_Ext(gov, "Гос. регистрационные органы", "Регистрация сделок/прав")
+System_Ext(utilities, "Поставщик ресурсов ЖКХ", "Начисления/показания/статусы")
+System_Ext(payments, "Платёжная система", "Оплата услуг/счетов")
+System_Ext(ad, "Active Directory", "Корпоративная учетная запись/SSO")
+
+System_Boundary(pd, "PropDevelopment") {
+
+  Container_Boundary(sales, "Домен: Продажи") {
+    Container(sales_ui, "Витрина продаж", "React", "Подбор/бронирование/входная точка")
+    Container(mart_estate_app, "client-mart-estate-app", "Kotlin + Spring Boot", "Каталог объектов/недвижимости")
+    ContainerDb(mart_estate_db, "client-mart-estate-db", "PostgreSQL", "Данные объектов недвижимости")
+
+    Container(mart_app, "client-mart-app", "Kotlin + Spring Boot", "Лиды, бронирование, сделки")
+    ContainerDb(mart_db, "client-mart-db", "PostgreSQL", "Данные витрины/бронирований")
+
+    Container(tour_app, "client-tour-app", "Kotlin + Spring Boot", "Онлайн-тур")
+    ContainerDb(tour_db, "client-tour-db", "PostgreSQL", "Данные туров")
+
+    Container(client_crm_app, "client-crm-app", "CRM (Dynamics/Elastic и т.п.)", "CRM по клиентам/лидам")
+    ContainerDb(crm_db, "crm-db", "MSSQL", "Данные CRM")
+  }
+
+  Container_Boundary(tenant, "Домен: ЖКУ") {
+    Container(tenant_ui, "Витрина сервисов для собственников", "Mobile (iOS/Android)", "ЛК собственника")
+    Container(tenant_core_app, "tenant-core-app", "Kotlin + Spring Boot", "Заявки, начисления, услуги ЖКХ")
+    ContainerDb(tenant_core_db, "tenant-core-db", "PostgreSQL", "Данные ЖКУ")
+
+    Container(tenant_crm_app, "CRM собственников", "Kotlin + Spring Boot", "Работа УК/поддержки")
+    ContainerDb(tenant_crm_db, "crm-tenant-db", "PostgreSQL", "Данные CRM собственников")
+  }
+
+  Container_Boundary(iam, "Домен: IAM") {
+    Container(auth, "auth-service-1", "Keycloak", "Аутентификация/авторизация клиентов и собственников")
+    ContainerDb(auth_db, "auth-db-1", "PostgreSQL", "Пользователи/сессии/клиенты")
+  }
+
+  Container_Boundary(finance, "Домен: Финансы") {
+    Container(accountant_service, "accountant-service-1", "Service", "Бухгалтерский учет")
+  }
+
+  Container_Boundary(data, "Домен: Data") {
+    Container(dwh, "Хранилище данных", "Greenplum", "Аналитическая платформа/витрины")
+    ContainerDb(dwh_s3, "DWH storage", "S3", "Экспорт/бэкапы/сырые данные")
+  }
+}
+
+' --- Пользовательские сценарии
+Rel(client, sales_ui, "Использует", "HTTPS")
+Rel(owner, tenant_ui, "Использует", "HTTPS")
+
+' --- Sales flows
+Rel(sales_ui, mart_app, "Вызывает API", "REST/HTTPS")
+Rel(sales_ui, tour_app, "Вызывает API", "REST/HTTPS")
+Rel(mart_app, mart_db, "Читает/пишет", "JDBC")
+Rel(tour_app, tour_db, "Читает/пишет", "JDBC")
+Rel(mart_estate_app, mart_estate_db, "Читает/пишет", "JDBC")
+Rel(mart_app, mart_estate_app, "Запрашивает объекты", "REST/HTTPS")
+Rel(mart_app, tour_app, "Интеграция онлайн-тура", "REST/HTTPS")
+Rel(mart_app, client_crm_app, "Передает лиды/клиентов", "REST/HTTPS")
+Rel(client_crm_app, crm_db, "Читает/пишет", "JDBC")
+Rel(mart_app, gov, "Регистрационные действия", "SOAP/REST")
+
+' --- Tenant flows
+Rel(tenant_ui, tenant_core_app, "Вызывает API", "REST/HTTPS")
+Rel(tenant_ui, tenant_crm_app, "Вызывает API", "REST/HTTPS")
+Rel(tenant_core_app, tenant_core_db, "Читает/пишет", "JDBC")
+Rel(tenant_crm_app, tenant_crm_db, "Читает/пишет", "JDBC")
+Rel(tenant_core_app, utilities, "Интеграция с ресурсами ЖКХ", "REST/HTTPS")
+Rel(tenant_core_app, payments, "Оплата", "REST/HTTPS")
+
+' --- IAM
+Rel(sales_ui, auth, "Логин/регистрация", "OIDC/OAuth2")
+Rel(tenant_ui, auth, "Логин/регистрация", "OIDC/OAuth2")
+Rel(auth, auth_db, "Читает/пишет", "JDBC")
+
+' --- Backoffice + AD
+Rel(manager, client_crm_app, "Работает", "Web/HTTPS")
+Rel(ba, dwh, "Анализирует", "SQL/BI")
+Rel(acc, accountant_service, "Работает", "Web/HTTPS")
+Rel(bi, dwh, "Отчеты", "SQL/BI")
+Rel(ds, dwh, "ML/аналитика", "SQL/Notebooks")
+
+Rel(manager, ad, "SSO", "LDAP/Kerberos")
+Rel(ba, ad, "SSO", "LDAP/Kerberos")
+Rel(acc, ad, "SSO", "LDAP/Kerberos")
+Rel(bi, ad, "SSO", "LDAP/Kerberos")
+Rel(ds, ad, "SSO", "LDAP/Kerberos")
+
+' --- Data ingestion (упрощенно)
+Rel(mart_estate_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(mart_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(tour_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(crm_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(tenant_core_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(tenant_crm_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(auth_db, dwh, "Сырые данные/CDC", "ETL/CDC")
+Rel(dwh, dwh_s3, "Экспорт/бэкап", "S3 API")
+
+@enduml

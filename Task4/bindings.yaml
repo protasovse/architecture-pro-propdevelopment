@@ -1,0 +1,74 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-viewer-binding
+  namespace: tenant
+subjects:
+  - kind: ServiceAccount
+    name: tenant-viewer
+    namespace: tenant
+roleRef:
+  kind: Role
+  name: viewer
+  apiGroup: rbac.authorization.k8s.io
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-operator-binding
+  namespace: tenant
+subjects:
+  - kind: ServiceAccount
+    name: tenant-operator
+    namespace: tenant
+roleRef:
+  kind: Role
+  name: operator
+  apiGroup: rbac.authorization.k8s.io
+
+# Привилегированная группа: доступ к secrets
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: security-secrets-binding
+  namespace: tenant
+subjects:
+  - kind: ServiceAccount
+    name: security-auditor
+    namespace: tenant
+roleRef:
+  kind: Role
+  name: secret-reader
+  apiGroup: rbac.authorization.k8s.io
+
+# platform-ops может оперировать в tenant
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: platform-ops-tenant-binding
+  namespace: tenant
+subjects:
+  - kind: ServiceAccount
+    name: platform-ops
+    namespace: platform
+roleRef:
+  kind: Role
+  name: operator
+  apiGroup: rbac.authorization.k8s.io
+
+# - viewers -> viewer
+# - platform-ops -> operator
+# - security-auditor -> secret-reader (если нужно в каждом ns)
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: platform-ops-cluster-binding
+subjects:
+  - kind: ServiceAccount
+    name: platform-ops
+    namespace: platform
+roleRef:
+  kind: ClusterRole
+  name: platform-operator
+  apiGroup: rbac.authorization.k8s.io

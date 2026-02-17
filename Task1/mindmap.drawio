@@ -1,0 +1,219 @@
+<mxfile host="drawio-plugin" modified="2026-01-19T04:51:15.918Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36" etag="wfJ7Zv27moibmluwdHdW" version="22.1.22" type="embed">
+  <diagram id="data-security" name="Task1 - Data Security Mindmap">
+    <mxGraphModel dx="2630" dy="1691" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Безопасность данных" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="660" y="230" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Публичные данные&#xa;(ISO: Public)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="430" y="90" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Внутренние данные&#xa;(ISO: Internal)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="430" y="380" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Конфиденциальные данные&#xa;(ISO: Confidential)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="910" y="90" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="432" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="13" target="400" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Секретные данные&#xa;(ISO: Secret)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="900" y="380" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" parent="1" source="2" target="10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" parent="1" source="2" target="11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" parent="1" source="2" target="12" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="420" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="100" target="110" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="421" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="100" target="114" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="422" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="100" target="112" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="100" value="Данные:&lt;br&gt;• Каталог недвижимости (цены, планировки, фото)&lt;br&gt;• Новости/акции/FAQ&lt;br&gt;• Публичные контакты и описание ЖК" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;align=left;spacingLeft=24;" parent="1" vertex="1">
+          <mxGeometry x="140" y="-30" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="110" value="Риск: Искажение — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="140" y="-130" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="111" value="Почему: подмена цен/условий/остатков → потери продаж и репутации" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="140" y="-220" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="112" value="Риск: Некачественные данные — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="-180" y="-130" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="113" value="Почему: устаревшие цены/статусы бронирования → жалобы, падение конверсии" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="-180" y="-220" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="114" value="Риск: Потеря данных — Незначительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="470" y="-130" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="115" value="Почему: можно восстановить из источников/кэшей; регуляторных рисков почти нет" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="470" y="-220" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e111" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="110" target="111" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="112" target="113" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e115" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="114" target="115" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="429" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="200" target="212" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="430" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="200" target="210" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="431" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" parent="1" source="200" target="214" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="Данные:&#xa;• Внутренние API/спеки/архдоки&#xa;• Логи/метрики/трейсы (без ПДн)&#xa;• Внутренние регламенты, планы релизов&#xa;• Конфиги инфраструктуры без секретов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;align=left;spacingLeft=24;" parent="1" vertex="1">
+          <mxGeometry x="120" y="460" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="210" value="Риск: Утечка — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="-210" y="640" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="211" value="Почему: раскрывает поверхность атаки (эндпоинты, схемы интеграций, топологию)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="-210" y="720" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="212" value="Риск: Потеря — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="130" y="640" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="213" value="Почему: потеря логов/доков → нет аудита, растёт MTTR/MTTD при инцидентах" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="130" y="730" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="214" value="Риск: Искажение — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="470" y="640" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="215" value="Почему: неверные конфиги/спеки → сбои, неверные интеграции, уязвимости" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="470" y="730" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e200" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="11" target="200" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e211" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="210" target="211" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e213" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="212" target="213" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e215" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="214" target="215" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="424" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="300" target="316" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="425" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="300" target="314" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="426" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="300" target="312" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="427" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.003;exitY=0.306;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="300" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2010" y="-130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="300" value="Данные:&#xa;• ПДн клиентов/собственников (ФИО, тел., email)&#xa;• CRM (история общения, заявки, брони)&#xa;• История бронирований/осмотров/онлайн-туров&#xa;• Данные ЖКХ: начисления, статусы ремонтов&#xa;• Сырые данные в DWH/BI при CDC (если не обезличены)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="-80" width="290" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="310" value="Риск: Утечка — Критический" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1860" y="-190" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="311" value="Почему: ПДн + 152-ФЗ; уже есть жалобы «вижу чужие данные»; репутация/штрафы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1860" y="-290" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="312" value="Риск: Искажение — Критический" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="-190" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="313" value="Почему: неверные статусы сделок/начисления ЖКХ/данные умного дома → прямой ущерб и конфликты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="-290" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="314" value="Риск: Некачественные данные — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="-190" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="315" value="Почему: несколько точек регистрации + хаотичные потоки → дубликаты/рассинхрон; BI/ML дают мусор" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="-290" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="316" value="Риск: Обесценивание — Значительный" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="840" y="-190" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="317" value="Почему: устаревшие статусы/цены/работы по ремонту → падение доверия и рост обращений в поддержку" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="840" y="-290" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e300" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="12" target="300" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e311" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="310" target="311" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e313" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="312" target="313" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e315" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="314" target="315" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e317" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="316" target="317" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="433" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="400" target="414" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="434" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="400" target="410" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="437" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="400" target="412" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="400" value="Данные:&#xa;• Платёжные данные/токены/реквизиты (PCI)&#xa;• Документы онлайн-сделки (паспортные данные, ЭП)&#xa;• Криптоключи/секреты: TLS private keys, KMS/Vault, OAuth client secrets&#xa;• Учётки админов/сервисов и доступы к БД&#xa;• API-ключи партнёров (УК), СМЭВ/госорганы, платёжка" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;align=left;spacingLeft=24;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="470" width="300" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="410" value="Риск: Утечка — Критический" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1555" y="690" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="411" value="Почему: ключи/секреты → полный компромисс сервисов; платёжные данные → мошенничество и регуляторка" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1555" y="790" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="412" value="Риск: Искажение — Критический" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1205" y="690" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="413" value="Почему: подмена реквизитов/ключей/прав → кража денег, несанкционированные действия, простой" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1205" y="790" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="414" value="Риск: Потеря — Критический" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="855" y="690" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="415" value="Почему: потеря master-key/секретов → потеря доступа к зашифрованным данным и остановка ключевых процессов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="855" y="790" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e411" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="410" target="411" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e413" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="412" target="413" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e415" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="414" target="415" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="416" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.538;entryY=-0.025;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="2" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="418" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1.056;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="10" target="100" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
